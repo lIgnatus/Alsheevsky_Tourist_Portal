@@ -314,7 +314,7 @@ function brandTab(id,sub){
     <div class="viz">${[1,2,3].map(i=>`<figure class="viz-ph">${A.scene('yurt:warm')}<figcaption>Визуализация ${i} <span class="todo">[пришлёт заказчик]</span></figcaption></figure>`).join('')}</div>`; }
   if(id==='festival'){ const f=B.festival||{}; return `<h3>${A.esc(f.n||'Кинофестиваль')}</h3><p class="lead-b">${A.esc(f.lead||'')}</p>
     <div class="fest-facts">${(f.facts||[]).map(([n,t])=>`<div><b>${n}</b><span>${A.esc(t)}</span></div>`).join('')}</div>
-    <div class="fest-row">${f.img?`<figure class="fest-img"><img src="${f.img}" alt="Кинофестиваль «Земля Альшея»" loading="lazy"></figure>`:''}<div>${(f.txt||[]).map(x=>`<p>${A.t(x)}</p>`).join('')}<p><a class="btn" href="sobytiya.html#kinofestival-2027">${A.ic('calendar',17)}Фестиваль в календаре событий</a></p></div></div>
+    <div class="fest-row">${f.img?`<figure class="fest-img"><img src="${f.img}" alt="Кинофестиваль «Земля Альшея»" loading="lazy"></figure>`:''}<div>${(f.txt||[]).map(x=>`<p>${A.t(x)}</p>`).join('')}</div></div>
     <div class="viz">${[1,2,3].map(i=>`<figure class="viz-ph">${A.scene('film:dusk')}<figcaption>Визуализация ${i} <span class="todo">[пришлёт заказчик]</span></figcaption></figure>`).join('')}</div>`; }
   const sb=BSUB.some(b=>b.id===sub)?sub:'brend';
   return `<div class="bsub" role="tablist" aria-label="О бренде">${BSUB.map(b=>`<button type="button" class="chip" role="tab" data-sub="${b.id}" aria-pressed="${b.id===sb}">${b.n}</button>`).join('')}</div><div class="bsub-p">${brandSub(sb)}</div>`;

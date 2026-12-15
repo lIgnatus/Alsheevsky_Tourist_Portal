@@ -9,7 +9,7 @@ const STK=['r','','w','r',''];
 let i=Math.max(0,F.findIndex(f=>f.id===location.hash.slice(1))), pi=0;
 
 main.innerHTML=`<div class="k-head"><div><h1>Фильмы</h1><p style="font-size:17px;margin-top:12px;max-width:560px;color:#333">Фильмы о людях района. Листайте карусель, и под кадром появится рассказ о герое фильма</p></div>
-  <a class="tk" href="sobytiya.html#kinofestival-2027" aria-label="Кинофестиваль «Земля Альшея» в календаре событий" style="color:inherit;text-decoration:none"><span class="stk w ticket" style="left:6px;top:14px;width:330px;transform:rotate(-3deg)"><div><small>I краеведческий кинофестиваль</small><b>«Земля Альшея»</b><i>Раевский · в календаре событий</i></div></span></a></div>
+</div>
   <section class="car" id="car" aria-roledescription="карусель" aria-label="Фильмы">
     ${F.map((f,k)=>`<div class="slide" data-k="${k}" role="group" aria-label="${k+1} из ${F.length}, ${esc(f.n)}"><div class="stk ${STK[k%STK.length]} pic"><img src="${f.img}" alt="Кадр фильма ${esc(f.n)}"></div>${f.award?`<span class="tag">${esc(f.award)}</span>`:''}${f.watch?`<button type="button" class="playbig" data-play="${k}" aria-label="Смотреть фильм ${esc(f.n)}">${ic('play',30)}</button>`:''}</div>`).join('')}
     <button class="nav p" type="button" aria-label="Предыдущий фильм">${ic('left',20)}</button><button class="nav n" type="button" aria-label="Следующий фильм">${ic('right',20)}</button>
